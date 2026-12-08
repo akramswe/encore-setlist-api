@@ -1,0 +1,52 @@
+@base = http://localhost:8080
+# Replace these values with the IDs returned by the create requests.
+@artistId = 1
+@concertId = 1
+@setlistId = 1
+
+### API entry point
+GET {{base}}/api
+Accept: application/hal+json
+
+### Create artist
+POST {{base}}/api/artists
+Content-Type: application/json
+Accept: application/hal+json
+
+{"name":"Northern Lights","country":"Austria"}
+
+### Create concert
+POST {{base}}/api/concerts
+Content-Type: application/json
+Accept: application/hal+json
+
+{"artistId":{{artistId}},"venue":"Small Hall","city":"Vienna","concertDate":"2025-11-15"}
+
+### Browse the artist's concerts
+GET {{base}}/api/concerts?artistId={{artistId}}
+Accept: application/hal+json
+
+### Create draft setlist
+POST {{base}}/api/concerts/{{concertId}}/setlist
+Accept: application/hal+json
+
+### Add songs
+PUT {{base}}/api/setlists/{{setlistId}}/songs
+Content-Type: application/json
+Accept: application/hal+json
+
+{"songs":["First Light","Last Train","Home Again"]}
+
+### Publish
+POST {{base}}/api/setlists/{{setlistId}}/publish
+Accept: application/hal+json
+
+### Read published setlist
+GET {{base}}/api/setlists/{{setlistId}}
+Accept: application/hal+json
+
+### Editing after publication returns 409
+PUT {{base}}/api/setlists/{{setlistId}}/songs
+Content-Type: application/json
+
+{"songs":["Another Song"]}

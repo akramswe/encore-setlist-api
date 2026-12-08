@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: encore-setlist-api
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/encore}
+    username: ${DB_USER:encore}
+    password: ${DB_PASSWORD:encore_local}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+server:
+  port: ${PORT:8080}
+  address: ${BIND_ADDRESS:127.0.0.1}
